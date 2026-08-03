@@ -692,8 +692,7 @@ if st.sidebar.button(
             float(realised_profit)
         )
 
-        st.session_state.portfolio = 
-        current_portfolio.copy()
+        st.session_state.portfolio = current_portfolio.copy()
 
         st.cache_data.clear()
 
