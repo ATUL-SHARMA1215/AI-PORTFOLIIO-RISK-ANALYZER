@@ -436,6 +436,7 @@ if st.sidebar.button("➕ Add Stock"):
             "BUY",
             0.0,
         )
+        raise Exception("STOP HERE")
     
 
         # -----------------------------------------
@@ -532,6 +533,7 @@ if st.sidebar.button(
     key="sell_stock_button",
     type="primary"
 ):
+    print("just before buy debug", flush=True)
     print("\n========== SELL DEBUG ==========", flush=True)
 
     try:
