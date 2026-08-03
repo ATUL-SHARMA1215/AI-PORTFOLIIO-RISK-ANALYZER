@@ -431,17 +431,14 @@ if st.sidebar.button("➕ Add Stock"):
             "BUY",
             0.0,
         )
-        st.session_state.portfolio = current_portfolio.copy()
-
-        st.cache_data.clear()
-
-        st.rerun
+        
 
         # -----------------------------------------
         # Update Streamlit session
         # -----------------------------------------
         st.session_state.portfolio = current_portfolio
-    
+        st.cache_data.clear()
+        st.rerun()
 
         # -----------------------------------------
         # Permanently update active saved portfolio
@@ -483,7 +480,7 @@ if st.sidebar.button("➕ Add Stock"):
             f"at £{buy_price:.2f}"
         )
 
-        st.rerun()
+        
 
     except Exception as e:
         st.sidebar.error(
@@ -994,14 +991,18 @@ if page == "Dashboard":
         )
     left, right = st.columns(2)
     with left:
+        daily_change = pd.to_numeric(
+            gainers.iloc[0]["Daily Change %"],
+            errors="coerce"
+            )
         st.success(
             f"""
             ### 🚀 Top Gainer
-              {gainers.iloc[0]["Symbol"]}
-              Daily Return:
-              {gainers.iloc[0]["Daily Change %"]:.2f}%
-              """
-              )
+            # {gainers.iloc[0]["Symbol"]}
+            Daily Return:
+            {"N/A" if pd.isna(daily_change) else f"{daily_change:.2f}%"
+         }"""
+         )
         with right:
             st.error(
                 f"""
