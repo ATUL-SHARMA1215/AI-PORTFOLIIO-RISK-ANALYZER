@@ -1004,14 +1004,19 @@ if page == "Dashboard":
          }"""
          )
         with right:
+            daily_change = pd.to_numeric(
+                losers.iloc[0]["Daily Change %"],
+                errors="coerce"
+                )
             st.error(
                 f"""
                 ### 📉 Top Loser
-                  {losers.iloc[0]["Symbol"]}
-                  Daily Return:
-                  {losers.iloc[0]["Daily Change %"]:.2f}%
-                  """
-                  )
+                {losers.iloc[0]["Symbol"]}
+                
+                Daily Return:
+                {"N/A" if pd.isna(daily_change) else f"{daily_change:.2f}%"
+                }"""
+            )
             avg_change = market["Daily Change %"].mean()
             if avg_change > 1:
                 st.success("📈 Most holdings are trading positively today.")
