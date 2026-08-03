@@ -447,6 +447,8 @@ if st.sidebar.button("➕ Add Stock"):
         # Permanently update active saved portfolio
         # -----------------------------------------
         print("ACTIVE PORTFOLIO ID =", st.session_state.get("active_portfolio_id"), flush=True)
+        print("SESSION =", dict(st.session_state), flush=True)
+        print("ACTIVE ID =", st.session_state.get("active_portfolio_id"), flush=True)
         active_portfolio_id = st.session_state.get(
             "active_portfolio_id"
         )
@@ -460,7 +462,8 @@ if st.sidebar.button("➕ Add Stock"):
                 .astype(int)
                 .tolist()
             )
-
+            print("CALLING update_portfolio_holdings()", flush=True)
+            
             update_portfolio_holdings(
                 active_portfolio_id,
                 symbols,
