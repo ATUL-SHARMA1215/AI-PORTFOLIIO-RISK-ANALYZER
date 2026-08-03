@@ -896,6 +896,7 @@ if page == "Dashboard":
     if active_portfolio_id is not None:
 
         holdings = load_portfolio(active_portfolio_id)
+        print("Dashboard loaded from DB:",holdings, flush=True)
 
         if holdings:
 
