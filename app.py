@@ -1005,6 +1005,9 @@ if page == "Dashboard":
 # ======================================================
 # CURRENT PORTFOLIO
 # ======================================================
+    portfolio = st.session_state.portfolio.copy()
+    print("Dashboard rows:", len(portfolio), flush=True)
+
     st.subheader("📋 Current Portfolio")
     st.session_state.portfolio = refresh_prices(
         st.session_state.portfolio.copy()
