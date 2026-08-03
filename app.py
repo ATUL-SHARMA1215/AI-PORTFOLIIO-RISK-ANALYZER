@@ -374,7 +374,7 @@ if st.sidebar.button("➕ Add Stock"):
 
         if not buy_symbol:
             st.sidebar.warning("Enter a stock symbol.")
-            st.stop()
+            
 
         # Work on a copy
         current_portfolio = st.session_state.portfolio.copy()
