@@ -1897,10 +1897,10 @@ elif page == "Portfolio":
                         subset=["Gain/Share", "Total Gain", "Return %"]
                         )
                         )
-            st.dataframe(
-                styled_portfolio,
-                use_container_width=True
-                )
+        st.dataframe(
+            styled_portfolio,
+            use_container_width=True
+            )
     
     excel_file = export_excel(portfolio)
     st.download_button(
