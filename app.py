@@ -446,9 +446,11 @@ if st.sidebar.button("➕ Add Stock"):
         # -----------------------------------------
         # Permanently update active saved portfolio
         # -----------------------------------------
+        print("ACTIVE PORTFOLIO ID =", st.session_state.get("active_portfolio_id"), flush=True)
         active_portfolio_id = st.session_state.get(
             "active_portfolio_id"
         )
+        print("active_portfolio_id =", active_portfolio_id, flush=True)
 
         if active_portfolio_id is not None:
             symbols = current_portfolio["Symbol"].tolist()
@@ -470,8 +472,8 @@ if st.sidebar.button("➕ Add Stock"):
                 flush=True,
                 )
 
-            st.cache_data.clear()
-            st.rerun()
+            #st.cache_data.clear()
+            #st.rerun()
 
             print(
                 f"BUY: saved portfolio ID={active_portfolio_id} "
