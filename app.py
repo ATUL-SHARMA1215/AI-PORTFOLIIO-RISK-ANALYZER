@@ -8,6 +8,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import matplotlib.pyplot as plt
 import traceback
+print("APP FILE:",__file__,flush=True)
 
 from services.ai_portfolio_rebalancer import portfolio_rebalancer
 from services.stock_rating import ai_stock_rating
@@ -359,6 +360,7 @@ except FileNotFoundError:
 # =========================
 # ADD / BUY STOCK
 # =========================
+print("REACHED BUY STOCK SECTION", flush=True)
 if st.sidebar.button("➕ Add Stock"):
     try:
         username = st.session_state.get("username")
@@ -434,7 +436,7 @@ if st.sidebar.button("➕ Add Stock"):
             "BUY",
             0.0,
         )
-        
+    
 
         # -----------------------------------------
         # Update Streamlit session
