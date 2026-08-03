@@ -431,6 +431,12 @@ if st.sidebar.button("➕ Add Stock"):
             "BUY",
             0.0,
         )
+        st.session_state.portfolio = 
+        current_portfolio.copy()
+
+        st.cache_data.clear()
+
+        st.rerun
 
         # -----------------------------------------
         # Update Streamlit session
@@ -686,6 +692,13 @@ if st.sidebar.button(
             "SELL",
             float(realised_profit)
         )
+
+        st.session_state.portfolio = 
+        current_portfolio.copy()
+
+        st.cache_data.clear()
+
+        st.rerun()
 
         print(
             "11. SELL transaction saved.",
@@ -1979,12 +1992,6 @@ elif page == "Portfolio":
         lambda s: get_average_buy_price(username, s)
         )
 
-# Return percentage for each stock
-    portfolio["Return %"] = (
-        (portfolio["Current Price"] - portfolio["Average Buy Price"])
-        / portfolio["Average Buy Price"]
-        ) * 100
-
     # Return percentage for each stock
     portfolio["Return %"] = (
         (portfolio["Current Price"] - portfolio["Average Buy Price"])
@@ -2001,7 +2008,7 @@ elif page == "Portfolio":
         best_stock = None
 
         worst_stock = None
-        st.subheader("📊 Portfolio Statistics")
+    st.subheader("📊 Portfolio Statistics")
 
 
     c1, c2, c3, c4 = st.columns(4)
@@ -2299,11 +2306,7 @@ elif page == "Transactions":
         transactions = get_transactions(username)
         # Convert stored UTC transaction time to India time
         if transactions is not None and not transactions.empty:
-            transactions["transaction_date"] = pd.to_datetime(
-                transactions["transaction_date"],
-                errors="coerce"
-                ) + pd.Timedelta(hours=5, minutes=30)
-        print("\nRAW TRANSACTIONS FROM DATABASE:", flush=True)
+            print("\nRAW TRANSACTIONS FROM DATABASE:", flush=True)
         print(
             transactions.tail(10).to_string(index=False),
             flush=True
