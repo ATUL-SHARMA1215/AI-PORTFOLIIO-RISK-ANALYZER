@@ -355,7 +355,7 @@ try:
 except FileNotFoundError:
     st.error("❌ portfolio_result.csv not found inside the data folder.")
     st.stop()
-    portfolio = st.session_state.portfolio.copy()
+
 # =========================
 # ADD / BUY STOCK
 # =========================
