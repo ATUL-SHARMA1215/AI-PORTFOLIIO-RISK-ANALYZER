@@ -444,19 +444,10 @@ def get_transactions(username):
     conn.close()
 
     if not df.empty:
-        # Database timestamps are UTC
         df["transaction_date"] = pd.to_datetime(
             df["transaction_date"],
-            errors="coerce",
-            utc=True
-        )
-
-        # UTC -> India Standard Time
-        df["transaction_date"] = (
-            df["transaction_date"]
-            .dt.tz_convert("Asia/Kolkata")
-            .dt.tz_localize(None)
-        )
+            errors="coerce"
+            )
 
     return df
 

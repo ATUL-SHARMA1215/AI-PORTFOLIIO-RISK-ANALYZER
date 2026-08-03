@@ -691,12 +691,7 @@ if st.sidebar.button(
             "SELL",
             float(realised_profit)
         )
-
-        st.session_state.portfolio = current_portfolio.copy()
-
-        st.cache_data.clear()
-
-        st.rerun()
+        
 
         print(
             "11. SELL transaction saved.",
@@ -749,6 +744,8 @@ if st.sidebar.button(
         # Update Streamlit state
         # --------------------------------------------------
         st.session_state.portfolio = portfolio
+        st.cache_data.clear()
+        st.rerun()
 
         print(
             "14. Session portfolio updated.",
@@ -759,7 +756,7 @@ if st.sidebar.button(
             "========== SELL COMPLETE ==========\n",
             flush=True
         )
-        st.rerun()
+        
 
         # --------------------------------------------------
         # UI result
