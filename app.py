@@ -465,12 +465,14 @@ if st.sidebar.button("➕ Add Stock"):
                 quantities,
             )
             print(
-                f"BUY: saved portfolio ID={active_portfolio_id} 
-                updated",
+                f"BUY: saved portfolio ID={active_portfolio_id} "
+                f"updated -> {list(zip(symbols, quantities))}",
                 flush=True,
-            )
+                )
+
             st.cache_data.clear()
             st.rerun()
+
             print(
                 f"BUY: saved portfolio ID={active_portfolio_id} "
                 f"updated -> {list(zip(symbols, quantities))}",
