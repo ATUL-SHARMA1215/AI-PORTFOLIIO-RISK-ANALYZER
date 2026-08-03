@@ -351,7 +351,7 @@ try:
         st.session_state.portfolio = pd.read_csv(
             "data/portfolio_result.csv"
             )
-        portfolio = st.session_state.portfolio.copy()
+    portfolio = st.session_state.portfolio.copy()
 except FileNotFoundError:
     st.error("❌ portfolio_result.csv not found inside the data folder.")
     st.stop()
@@ -463,6 +463,11 @@ if st.sidebar.button("➕ Add Stock"):
                 active_portfolio_id,
                 symbols,
                 quantities,
+            )
+            print(
+                f"BUY: saved portfolio ID={active_portfolio_id} 
+                updated",
+                flush=True,
             )
             st.cache_data.clear()
             st.rerun()
@@ -801,6 +806,8 @@ if st.sidebar.button("🔄 Reset Portfolio"):
         )
     st.cache_data.clear()
     st.rerun()
+
+portfolio = st.session_state.portfolio.copy()
 # ==========================================================
 # SIDEBAR
 # ==========================================================
