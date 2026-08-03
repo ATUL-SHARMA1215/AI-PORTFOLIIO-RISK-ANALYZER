@@ -1862,24 +1862,45 @@ elif page == "Portfolio":
             axis=1
             )
 
-    styled_portfolio = portfolio.style.format({
-        "Average Buy Price": "${:.2f}",
-        "Current Price": "${:.2f}",
-        "Gain/Share": "${:.2f}",
-        "Total Gain": "${:,.2f}",
-        "Total Value": "${:,.2f}",
-        "Return %": "{:.2f}%",
-        "Allocation %": "{:.2f}%"
-        }).map(
-            lambda x: "color: limegreen" if isinstance(x, (int, float)) and x > 0
-            else "color: red" if isinstance(x, (int, float)) and x < 0
-            else "",
-            subset=["Gain/Share", "Total Gain", "Return %"]
-            )
-    st.dataframe(
-        styled_portfolio,
-        use_container_width=True
-        )
+    numeric_columns = [
+    "Average Buy Price",
+    "Current Price",
+    "Gain/Share",
+    "Total Gain",
+    "Total Value",
+    "Return %",
+    "Allocation %",
+]
+    for col in numeric_columns:
+        if col in portfolio.columns:
+            portfolio[col] = pd.to_numeric(
+                portfolio[col],
+                errors="coerce"
+                )
+
+            styled_portfolio = (
+                portfolio.style
+                .format({
+                    "Average Buy Price": "${:,.2f}",
+                    "Current Price": "${:,.2f}",
+                    "Gain/Share": "${:,.2f}",
+                    "Total Gain": "${:,.2f}",
+                    "Total Value": "${:,.2f}",
+                    "Return %": "{:.2f}%",
+                    "Allocation %": "{:.2f}%"
+                    }, na_rep="-")
+                    .map(
+                        lambda x:
+                        "color: limegreen" if pd.notna(x) and isinstance(x, (int, float)) and x > 0
+                        else "color:red" if pd.notna(x) and isinstance(x, (int, float)) and x < 0
+                        else "",
+                        subset=["Gain/Share", "Total Gain", "Return %"]
+                        )
+                        )
+            st.dataframe(
+                styled_portfolio,
+                use_container_width=True
+                )
     
     excel_file = export_excel(portfolio)
     st.download_button(
