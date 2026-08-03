@@ -313,7 +313,7 @@ if saved:
                         flush=True
                         )
                     st.rerun()
-                    st.sidebar.caption(f"📅 {created_at}")
+        st.sidebar.caption(f"📅 {created_at}")
         with col2:
             if st.button("🗑️", key=f"delete_{pid}"):
                 delete_portfolio(pid)
@@ -437,8 +437,8 @@ if st.sidebar.button("➕ Add Stock"):
         # Update Streamlit session
         # -----------------------------------------
         st.session_state.portfolio = current_portfolio
-        st.cache_data.clear()
-        st.rerun()
+        
+        
 
         # -----------------------------------------
         # Permanently update active saved portfolio
@@ -461,7 +461,8 @@ if st.sidebar.button("➕ Add Stock"):
                 symbols,
                 quantities,
             )
-            
+            st.cache_data.clear()
+            st.rerun()
             print(
                 f"BUY: saved portfolio ID={active_portfolio_id} "
                 f"updated -> {list(zip(symbols, quantities))}",
@@ -741,8 +742,7 @@ if st.sidebar.button(
         # Update Streamlit state
         # --------------------------------------------------
         st.session_state.portfolio = portfolio
-        st.cache_data.clear()
-        st.rerun()
+       
 
         print(
             "14. Session portfolio updated.",
@@ -774,7 +774,7 @@ if st.sidebar.button(
                 f"Realised loss: £{abs(realised_profit):,.2f}. "
                 f"Remaining: {remaining}."
             )
-
+        st.cache_data.clear()
         st.rerun()
 
     except Exception as e:
@@ -793,7 +793,10 @@ if st.sidebar.button(
         )
         
 if st.sidebar.button("🔄 Reset Portfolio"):
-    st.session_state.portfolio = portfolio.copy()
+    st.session_state.portfolio = refresh_prices(
+        st.session_state.portfolio.copy()
+        )
+    st.cache_data.clear()
     st.rerun()
 # ==========================================================
 # SIDEBAR
@@ -816,8 +819,7 @@ Use the navigation below to explore your investment portfolio.
             "Dashboard",
             "Portfolio",
             "Risk Analysis",
-            "Transactions",
-            "Performance"
+            "Transactions"
         ]
     )
 
@@ -870,10 +872,32 @@ st.markdown("---")
 # ==========================================================
 if page == "Dashboard":
 
-    username = st.session_state.get("username")
-    if not username:
-        st.error("User session not found.")
-        st.stop()
+    active_portfolio_id = st.session_state.get(
+        "active_portfolio_id"
+    )
+
+    if active_portfolio_id is not None:
+
+        holdings = load_portfolio(active_portfolio_id)
+
+        if holdings:
+
+            portfolio = pd.DataFrame(
+                holdings,
+                columns=["Symbol", "Quantity"]
+            )
+
+            portfolio = refresh_prices(portfolio)
+
+            st.session_state.portfolio = portfolio
+
+        else:
+
+            portfolio = st.session_state.portfolio.copy()
+
+    else:
+
+        portfolio = st.session_state.portfolio.copy()
 
     # ======================================================
     # PORTFOLIO METRICS
@@ -965,8 +989,12 @@ if page == "Dashboard":
 # CURRENT PORTFOLIO
 # ======================================================
     st.subheader("📋 Current Portfolio")
+    st.session_state.portfolio = refresh_prices(
+        st.session_state.portfolio.copy()
+        )
+    portfolio = st.session_state.portfolio
     st.dataframe(
-        st.session_state.portfolio,
+        portfolio,
         width="stretch"
         )
     st.divider()
