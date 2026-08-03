@@ -2003,6 +2003,7 @@ elif page == "Portfolio":
         worst_stock = None
         st.subheader("📊 Portfolio Statistics")
 
+
     c1, c2, c3, c4 = st.columns(4)
 
     with c1:
@@ -2033,24 +2034,29 @@ elif page == "Portfolio":
     st.divider()
 
     st.subheader("🏆 Performance Leaders")
-
     col1, col2 = st.columns(2)
 
     with col1:
-        st.metric(
-            "🏆 Best Performer",
-            best_stock["Symbol"],
-            f'{best_stock["Return %"]:.2f}%'
-            )
+        if best_stock is not None:
+            st.metric(
+                "🏆 Best Performer",
+                best_stock["Symbol"],
+                f"{best_stock['Return %']:.2f}%"
+                )
+        else:
+            st.info("No best performer available")
 
     with col2:
-        st.metric(
-            "📉 Worst Performer",
-            worst_stock["Symbol"],
-            f'{worst_stock["Return %"]:.2f}%'
-            )
+        if worst_stock is not None:
+            st.metric(
+                "📉 Worst Performer",
+                worst_stock["Symbol"],
+                f"{worst_stock['Return %']:.2f}%"
+                )
+        else:
+            st.info("No worst performer available")
 
-    st.divider()
+            st.divider()
 
     c1, c2, c3 = st.columns(3)
 
