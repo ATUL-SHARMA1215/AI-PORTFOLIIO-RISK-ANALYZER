@@ -1985,10 +1985,23 @@ elif page == "Portfolio":
         / portfolio["Average Buy Price"]
         ) * 100
 
-    best_stock = portfolio.loc[portfolio["Return %"].idxmax()]
-    worst_stock = portfolio.loc[portfolio["Return %"].idxmin()]
+    # Return percentage for each stock
+    portfolio["Return %"] = (
+        (portfolio["Current Price"] - portfolio["Average Buy Price"])
+        / portfolio["Average Buy Price"] * 100
+    )
 
-    st.subheader("📊 Portfolio Statistics")
+# Convert to numeric and ignore invalid values
+    portfolio["Return %"] = pd.to_numeric(portfolio["Return %"], errors="coerce")
+    if portfolio["Return %"].notna().any():
+        best_stock = portfolio.loc[portfolio["Return %"].idxmax()]
+        worst_stock = portfolio.loc[portfolio["Return %"].idxmin()]
+    else:
+
+        best_stock = None
+
+        worst_stock = None
+        st.subheader("📊 Portfolio Statistics")
 
     c1, c2, c3, c4 = st.columns(4)
 
