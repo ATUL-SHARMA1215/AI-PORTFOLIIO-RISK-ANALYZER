@@ -347,12 +347,15 @@ else:
 # LOAD DATA
 # ==========================================================
 try:
-    portfolio = pd.read_csv("data/portfolio_result.csv")
     if "portfolio" not in st.session_state:
-        st.session_state.portfolio = portfolio.copy()
+        st.session_state.portfolio = pd.read_csv(
+            "data/portfolio_result.csv"
+            )
+        portfolio = st.session_state.portfolio.copy()
 except FileNotFoundError:
     st.error("❌ portfolio_result.csv not found inside the data folder.")
     st.stop()
+    portfolio = st.session_state.portfolio.copy()
 # =========================
 # ADD / BUY STOCK
 # =========================
