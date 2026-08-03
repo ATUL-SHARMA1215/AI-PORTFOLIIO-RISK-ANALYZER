@@ -495,6 +495,12 @@ def get_average_buy_price(username, symbol):
         )
 
         rows = cur.fetchall()
+        print("====== TRANSACTIONS TABLE ======")
+        df = pd.read_sql_query(
+            "SELECT * FROM transactions",
+            conn
+            )
+        print(df, flush=True)
         print(f"Username: {username}")
         print(f"Symbol: {symbol}")
         print(f"Rows: {rows}", flush=True)
