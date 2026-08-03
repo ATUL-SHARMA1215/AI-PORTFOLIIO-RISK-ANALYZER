@@ -1,70 +1,46 @@
-📊 AI Portfolio Risk Analyzer
+# 📊 AI Portfolio Risk Analyzer
 
-An AI-powered portfolio management and financial risk analysis platform built with Python, Streamlit, and SQLite. The application enables users to build and manage stock portfolios, analyze investment risk, optimize allocations, and generate AI-driven investment insights using real-time market data.
+A professional AI-powered portfolio management and risk analysis system built with Python and Streamlit.
 
+## 🚀 Features
 
-🚀 Features
-
-🔐 Authentication
-- User Registration & Login
-- Secure session management
-- SQLite database storage
-
-📈 Portfolio Management
-- Create and manage portfolios
-- Buy and sell stocks
-- Live portfolio valuation
-- Portfolio transaction history
-- Automatic portfolio updates
-
-📊 Performance Analytics
-- Portfolio returns
-- Daily profit/loss tracking
-- Cumulative returns
-- Portfolio vs benchmark comparison
-
-⚠️ Risk Analysis
-- Portfolio volatility
+- User Authentication (Login/Register)
+- Portfolio Management
+- Live Stock Prices
+- Portfolio Performance Tracking
+- Risk Analysis
 - Sharpe Ratio
+- Portfolio Volatility
 - Maximum Drawdown
 - Value at Risk (VaR)
-- Correlation Matrix
-- Diversification Analysis
+- Correlation Heatmap
 - Sector Allocation Analysis
-
-🤖 AI Features
+- Diversification Analysis
 - AI Portfolio Advisor
 - AI Stock Rating
 - AI Portfolio Rebalancer
-
-📉 Portfolio Optimization
-- Efficient portfolio optimization
 - Monte Carlo Simulation
-- Risk-return visualization
+- Portfolio Optimization
+- Portfolio vs Benchmark Comparison
+- Export Portfolio to Excel
+- Export Portfolio to PDF
 
-📄 Export
-- Export portfolio to Excel
-- Export portfolio to PDF
+## 🛠 Technologies Used
 
-📡 Live Market Data
-- Real-time stock prices using Yahoo Finance
-- Automatic portfolio price refresh
+- Python
+- Streamlit
+- Pandas
+- NumPy
+- Plotly
+- Matplotlib
+- yFinance
+- SQLite
+- ReportLab
 
-🛠️ Tech Stack
-Category      Technologies
-Language        Python
-Frontend       Streamlit
-Database        SQLite
-Data Analysis   Pandas, NumPy
-Visualization   Plotly, Matplotlib
-Market Data      yFinance
-Reports         ReportLab
-Version Control   Git & GitHub
+## 📂 Project Structure
 
-
-📂 Project Structure
-
-AI-Portfolio-Risk-Analyzer/
+```
+AI-PORTFOLIO-RISK-ANALYZER/
 │
 ├── assets/
 ├── auth/
@@ -76,61 +52,44 @@ AI-Portfolio-Risk-Analyzer/
 ├── services/
 ├── tests/
 ├── utils/
-│
 ├── app.py
 ├── config.py
 ├── requirements.txt
 └── README.md
+```
 
-⚙️ Installation
+## ▶️ Installation
 
 Clone the repository
 
-- git clone https://github.com/ATUL-SHARMA1215/AI-PORTFOLIIO-RISK-ANALYZER.git
+```bash
+git clone https://github.com/ATUL-SHARMA1215/AI-Portfolio-Risk-Analyzer.git
+```
 
-Move into the project directory
-- cd AI-PORTFOLIIO-RISK-ANALYZER
+Install dependencies
 
-Install the required packages
-- pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 Run the application
-- streamlit run app.py
 
-📌 Dashboard Modules
+```bash
+streamlit run app.py
+```
 
-Dashboard
-Portfolio Holdings
-Buy/Sell Stocks
-Risk Analysis
-Portfolio Performance
-Portfolio Optimization
-Monte Carlo Simulation
-AI Portfolio Advisor
-AI Portfolio Rebalancer
-Export Reports
+## 📈 Dashboard Modules
 
+- Dashboard
+- Portfolio Holdings
+- Risk Analysis
+- Performance Analytics
+- Sector Allocation
+- Portfolio Optimization
+- Monte Carlo Simulation
+- AI Portfolio Advisor
+- AI Portfolio Rebalancer
 
-📷 Screenshots
-<img width="1918" height="907" alt="Screenshot 2026-08-03 160838" src="https://github.com/user-attachments/assets/304a2619-9523-4bc5-8019-c81150e5c125" />
-<img width="1917" height="963" alt="Screenshot 2026-08-03 160921" src="https://github.com/user-attachments/assets/a1142e6f-73a9-46f5-8c28-9f4ef66791e7" />
-<img width="1919" height="966" alt="Screenshot 2026-08-03 161016" src="https://github.com/user-attachments/assets/a053141a-3d19-4575-898b-a6132ad7ff4f" />
-<img width="1917" height="970" alt="Screenshot 2026-08-03 161032" src="https://github.com/user-attachments/assets/67c9593d-ddfc-41e4-a7fd-4aa97b73c198" />
-
-
-📚 Future Improvements
-
-Multi-factor portfolio optimization
-LSTM-based stock price forecasting
-News sentiment analysis
-Options portfolio support
-Cryptocurrency portfolio tracking
-Cloud database integration
-Email portfolio reports
-
-
-👨‍💻 Author
+## 👨‍💻 Author
 
 Atul Sharma
-
-GitHub: https://github.com/ATUL-SHARMA1215⁠
