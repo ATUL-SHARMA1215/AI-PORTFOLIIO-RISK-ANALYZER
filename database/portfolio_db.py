@@ -367,6 +367,9 @@ def save_transaction(
         )
 
         conn.commit()
+        print("✅ SAVE_TRANSACTION EXECUTED", flush=True)
+        cur.execute("SELECT COUNT(*) FROM transactions")
+        print("Transaction Count:", cur.fetchone()[0], flush=True)
 
         print(
             "Transaction saved:",
