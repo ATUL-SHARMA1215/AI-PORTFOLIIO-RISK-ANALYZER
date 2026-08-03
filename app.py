@@ -872,6 +872,11 @@ st.markdown("---")
 # ==========================================================
 if page == "Dashboard":
 
+    username = st.session_state.get("username")
+    if not username:
+        st.error("User session not found.")
+        st.stop()
+
     active_portfolio_id = st.session_state.get(
         "active_portfolio_id"
     )
