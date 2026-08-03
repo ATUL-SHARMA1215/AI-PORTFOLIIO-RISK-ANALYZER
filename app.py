@@ -428,6 +428,7 @@ if st.sidebar.button("➕ Add Stock"):
         # -----------------------------------------
         # Save BUY transaction
         # -----------------------------------------
+        print("STEP 1", flush=True)
         save_transaction(
             username,
             buy_symbol,
@@ -435,7 +436,20 @@ if st.sidebar.button("➕ Add Stock"):
             buy_price,
             "BUY",
             0.0,
-        )
+            )
+        print("STEP 2", flush=True)
+        st.session_state.portfolio = current_portfolio
+        print("STEP 3", flush=True)
+        active_portfolio_id = st.session_state.get("active_portfolio_id")
+        print("STEP 4", active_portfolio_id, flush=True)
+        if active_portfolio_id is not None:
+            print("STEP 5", flush=True)
+            update_portfolio_holdings(
+                active_portfolio_id,
+                current_portfolio["Symbol"].tolist(),
+                current_portfolio["Quantity"].astype(int).tolist(),
+                )
+            print("STEP 6", flush=True)
         raise Exception("STOP HERE")
     
 
