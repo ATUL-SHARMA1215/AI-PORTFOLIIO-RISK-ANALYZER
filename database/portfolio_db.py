@@ -341,6 +341,7 @@ def save_transaction(
         transaction_date = datetime.now(
             ZoneInfo("Asia/Kolkata")
             ).strftime("%Y-%m-%d %H:%M:%S")
+        print("saved ist time:", transaction_date, flush=True)
         cur.execute(
             """
             INSERT INTO transactions
