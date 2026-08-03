@@ -77,6 +77,12 @@ Run the application
 ```bash
 streamlit run app.py
 ```
+## screenshots
+<img width="1918" height="907" alt="Screenshot 2026-08-03 160838" src="https://github.com/user-attachments/assets/86938a7d-73df-4fae-a49e-f1ef22b01451" />
+<img width="1917" height="963" alt="Screenshot 2026-08-03 160921" src="https://github.com/user-attachments/assets/eff9ba44-73a3-4c80-bea8-238ca3f3cbce" />
+<img width="1906" height="964" alt="Screenshot 2026-08-03 160955" src="https://github.com/user-attachments/assets/c97b3fb2-a559-406d-8512-df124fff22b6" />
+<img width="1919" height="966" alt="Screenshot 2026-08-03 161016" src="https://github.com/user-attachments/assets/39837c60-08a8-4cd1-bcc4-fa70bbe8d249" />
+<img width="1917" height="970" alt="Screenshot 2026-08-03 161032" src="https://github.com/user-attachments/assets/ba3146f7-8647-46f3-89d1-35a5f597f314" />
 
 ## 📈 Dashboard Modules
 
