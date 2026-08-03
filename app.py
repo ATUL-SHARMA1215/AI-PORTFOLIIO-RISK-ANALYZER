@@ -443,37 +443,34 @@ if st.sidebar.button("➕ Add Stock"):
         
         
 
-        # -----------------------------------------
-        # Permanently update active saved portfolio
-        # -----------------------------------------
-        print("ACTIVE PORTFOLIO ID =", st.session_state.get("active_portfolio_id"), flush=True)
-        print("SESSION =", dict(st.session_state), flush=True)
-        print("ACTIVE ID =", st.session_state.get("active_portfolio_id"), flush=True)
+       # -----------------------------------------
+# Permanently update active saved portfolio
+# -----------------------------------------
+
+        print("========== BUY DEBUG ==========", flush=True)
+        print("Session keys:", list(st.session_state.keys()), flush=True)
+        print("active_portfolio_id in session:",
+              st.session_state.get("active_portfolio_id"),
+              flush=True)
+
         active_portfolio_id = st.session_state.get(
             "active_portfolio_id"
-        )
+            )
         print("active_portfolio_id =", active_portfolio_id, flush=True)
-
         if active_portfolio_id is not None:
             symbols = current_portfolio["Symbol"].tolist()
-
             quantities = (
                 current_portfolio["Quantity"]
                 .astype(int)
                 .tolist()
-            )
+                )
             print("CALLING update_portfolio_holdings()", flush=True)
-            
             update_portfolio_holdings(
                 active_portfolio_id,
                 symbols,
                 quantities,
-            )
-            print(
-                f"BUY: saved portfolio ID={active_portfolio_id} "
-                f"updated -> {list(zip(symbols, quantities))}",
-                flush=True,
                 )
+            print("update_portfolio_holdings() FINISHED", flush=True)
 
             #st.cache_data.clear()
             #st.rerun()
@@ -894,6 +891,7 @@ if page == "Dashboard":
         st.error("User session not found.")
         st.stop()
 
+    
     active_portfolio_id = st.session_state.get(
         "active_portfolio_id"
     )
