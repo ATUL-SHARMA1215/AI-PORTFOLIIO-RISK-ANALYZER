@@ -313,7 +313,7 @@ if saved:
                         f"holdings={len(loaded_portfolio)}",
                         flush=True
                         )
-                    st.rerun()
+                    
         st.sidebar.caption(f"📅 {created_at}")
         with col2:
             if st.button("🗑️", key=f"delete_{pid}"):
@@ -805,7 +805,7 @@ if st.sidebar.button(
                 f"Remaining: {remaining}."
             )
         st.cache_data.clear()
-        st.rerun()
+        
 
     except Exception as e:
         print(
@@ -1224,7 +1224,7 @@ if page == "Dashboard":
         updated = refresh_prices(editable_portfolio)
         st.session_state.portfolio = updated
         st.success("Portfolio updated successfully!")
-        st.rerun()
+        
 # ======================================================
     # PORTFOLIO VISUALIZATIONS
     # ======================================================
