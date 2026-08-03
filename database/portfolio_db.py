@@ -495,6 +495,9 @@ def get_average_buy_price(username, symbol):
         )
 
         rows = cur.fetchall()
+        print(f"Username: {username}")
+        print(f"Symbol: {symbol}")
+        print(f"Rows: {rows}", flush=True)
 
         remaining_quantity = 0
         remaining_cost = 0.0
