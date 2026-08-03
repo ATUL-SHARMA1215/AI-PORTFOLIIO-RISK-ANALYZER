@@ -175,6 +175,7 @@ def load_portfolio(portfolio_id):
         return list(zip(symbols, quantities))
 
     return []
+
 def update_portfolio_holdings(portfolio_id, symbols, quantities):
     """
     Permanently update the holdings of an existing saved portfolio.
