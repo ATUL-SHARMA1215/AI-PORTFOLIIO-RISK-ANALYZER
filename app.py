@@ -431,8 +431,7 @@ if st.sidebar.button("➕ Add Stock"):
             "BUY",
             0.0,
         )
-        st.session_state.portfolio = 
-        current_portfolio.copy()
+        st.session_state.portfolio = current_portfolio.copy()
 
         st.cache_data.clear()
 
